@@ -1,0 +1,39 @@
+name: "mysql-exporter"
+displayName: "MySQL 数据库监控"
+version: "1.0.0"
+installType: "remote"
+category: "数据库"
+type: "mysql"
+description: "监控 MySQL 数据库指标"
+
+# Docker 配置，remote类的采集器需要
+dockerConfig:
+  image: "prom/mysqld-exporter:v0.14.0"
+  portMapping: "9104:9104"
+  envTemplate:
+    DATA_SOURCE_NAME: "{{.DbUser}}:{{.DbPassword}}@tcp({{.DbHost}}:{{.DbPort}})/"
+
+# 必要的配置
+requires:
+  - name: DbHost
+    label: "数据库主机"
+    type: text
+    required: true
+    description: "MySQL 服务器主机名或 IP 地址"
+  - name: DbPort
+    label: "数据库端口"
+    type: number
+    defaultValue: 3306
+    required: true
+    description: "MySQL 服务器端口"
+  - name: DbUser
+    label: "数据库用户名"
+    type: text
+    required: true
+    description: "用于监控的 MySQL 用户名"
+  - name: DbPassword
+    label: "数据库密码"
+    type: password
+    required: true
+    description: "用于监控的 MySQL 密码"
+    sensitive: true

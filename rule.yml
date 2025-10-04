@@ -1,0 +1,11 @@
+groups:
+  - name: mysql-alerts
+    rules:
+      - alert: MySQLDown
+        expr: mysql_up == 0
+        duration: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "MySQL 实例已宕机"
+          description: "MySQL 实例 {{ $labels.instance }} 已宕机超过 5 分钟"
