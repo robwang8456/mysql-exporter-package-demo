@@ -1,0 +1,56 @@
+groups:
+  - name: node_exporter_alerts
+    rules:
+      - alert: NodeDown
+        expr: up{job=~".*node.*"} == 0
+        duration: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "节点已宕机"
+          description: "节点 {{ $labels.instance }} 已宕机超过 5 分钟"
+
+      - alert: HighCPUUsage
+        expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 80
+        duration: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU 使用率过高"
+          description: "{{ $labels.instance }} 的 CPU 使用率为 {{ $value }}%"
+
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes * 100 > 90
+        duration: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "内存使用率过高"
+          description: "{{ $labels.instance }} 的内存使用率为 {{ $value }}%"
+
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes{fstype!~"tmpfs|fuse.lxcfs|squashfs|vfat"} / node_filesystem_size_bytes) * 100 < 10
+        duration: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "磁盘空间不足"
+          description: "{{ $labels.instance }} 上的磁盘 {{ $labels.mountpoint }} 仅剩 {{ $value }}% 可用空间"
+
+      - alert: HighDiskIOWait
+        expr: rate(node_cpu_seconds_total{mode="iowait"}[5m]) * 100 > 10
+        duration: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "磁盘 I/O 等待时间过长"
+          description: "{{ $labels.instance }} 的磁盘 I/O 等待时间为 {{ $value }}%"
+
+      - alert: SystemLoadHigh
+        expr: node_load15 / count(node_cpu_seconds_total{mode="idle"}) without(cpu, mode) > 2
+        duration: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "系统负载过高"
+          description: "{{ $labels.instance }} 的 15 分钟平均负载为每 CPU {{ $value }}"

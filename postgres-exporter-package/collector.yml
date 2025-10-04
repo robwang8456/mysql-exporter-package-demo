@@ -1,0 +1,45 @@
+name: "postgres-exporter"
+displayName: "PostgreSQL 数据库监控"
+version: "1.0.0"
+installType: "remote"
+category: "数据库"
+type: "postgresql"
+description: "监控 PostgreSQL 数据库指标"
+
+# Docker configuration for remote deployment
+dockerConfig:
+  image: "quay.io/prometheuscommunity/postgres-exporter:latest"
+  portMapping: "9187:9187"
+  envTemplate:
+    DATA_SOURCE_NAME: "postgresql://{{.DbUser}}:{{.DbPassword}}@{{.DbHost}}:{{.DbPort}}/{{.DbName}}?sslmode=disable"
+
+# Define required configuration fields from user
+requires:
+  - name: DbHost
+    label: "数据库主机"
+    type: text
+    required: true
+    description: "PostgreSQL 服务器主机名或 IP 地址"
+  - name: DbPort
+    label: "数据库端口"
+    type: number
+    defaultValue: 5432
+    required: true
+    description: "PostgreSQL 服务器端口"
+  - name: DbName
+    label: "数据库名称"
+    type: text
+    default: "postgres"
+    required: true
+    description: "要连接的 PostgreSQL 数据库名称"
+  - name: DbUser
+    label: "数据库用户名"
+    type: text
+    required: true
+    description: "用于监控的 PostgreSQL 用户名"
+  - name: DbPassword
+    label: "数据库密码"
+    type: password
+    required: true
+    sensitive: true
+    description: "用于监控的 PostgreSQL 密码"

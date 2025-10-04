@@ -1,0 +1,8 @@
+#!/bin/bash
+# Placeholder node_exporter binary
+# In production, replace this with the actual node_exporter binary from:
+# https://github.com/prometheus/node_exporter/releases
+
+echo "This is a placeholder binary."
+echo "Download the actual node_exporter from: https://github.com/prometheus/node_exporter/releases"
+exit 1

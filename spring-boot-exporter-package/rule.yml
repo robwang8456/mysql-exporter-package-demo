@@ -1,0 +1,38 @@
+groups:
+  - name: spring-boot-alerts
+    rules:
+      - alert: SpringBootDown
+        expr: up{exporter_type="spring-boot"} == 0
+        duration: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Spring Boot 应用已宕机"
+          description: "Spring Boot 应用 {{ $labels.target_name }} 已宕机超过 2 分钟"
+
+      - alert: SpringBootHighMemoryUsage
+        expr: (jvm_memory_used_bytes{exporter_type="spring-boot"} / jvm_memory_max_bytes) * 100 > 85
+        duration: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spring Boot 应用内存使用率过高"
+          description: "Spring Boot 应用 {{ $labels.target_name }} 正在使用 {{ $value }}% 的可用内存"
+
+      - alert: SpringBootHighCpuUsage
+        expr: process_cpu_usage{exporter_type="spring-boot"} > 0.8
+        duration: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spring Boot 应用 CPU 使用率过高"
+          description: "Spring Boot 应用 {{ $labels.target_name }} 的 CPU 使用率为 {{ $value }}"
+
+      - alert: SpringBootHighErrorRate
+        expr: rate(http_server_requests_seconds_count{exporter_type="spring-boot",status=~"5.."}[5m]) > 0.1
+        duration: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spring Boot 应用错误率过高"
+          description: "Spring Boot 应用 {{ $labels.target_name }} 的错误率为 {{ $value }} 请求/秒"

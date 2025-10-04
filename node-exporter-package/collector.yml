@@ -1,0 +1,28 @@
+name: "node-exporter"
+displayName: "Linux 服务器监控"
+version: "1.0.0"
+installType: "native"
+category: "服务器"
+type: "linux"
+description: "监控 Linux 服务器指标（CPU、内存、磁盘、网络）"
+
+# Assets to include in the installation package
+assets:
+  - name: exporter
+    path: ./node_exporter
+  - name: installScript
+    path: ./install.sh
+
+# Define fields user needs to provide after installation
+requires:
+  - name: host
+    label: "服务器主机/IP"
+    type: text
+    required: true
+    description: "Linux 服务器主机名或 IP 地址"
+  - name: port
+    label: "采集器端口"
+    type: number
+    default: 9100
+    required: true
+    description: "node_exporter 暴露指标的端口"

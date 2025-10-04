@@ -1,0 +1,82 @@
+{
+  "title": "Spring Boot 应用监控",
+  "tags": ["spring-boot", "application", "jvm"],
+  "timezone": "browser",
+  "schemaVersion": 16,
+  "version": 1,
+  "refresh": "30s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "应用状态",
+      "type": "stat",
+      "targets": [
+        {
+          "expr": "up{exporter_type=\"spring-boot\"}",
+          "legendFormat": "{{ target_name }}"
+        }
+      ],
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0}
+    },
+    {
+      "id": 2,
+      "title": "JVM 内存使用情况",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "jvm_memory_used_bytes{exporter_type=\"spring-boot\"}",
+          "legendFormat": "{{ target_name }} - {{ area }}"
+        }
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 4}
+    },
+    {
+      "id": 3,
+      "title": "HTTP 请求速率",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "rate(http_server_requests_seconds_count{exporter_type=\"spring-boot\"}[5m])",
+          "legendFormat": "{{ target_name }} - {{ method }} {{ status }}"
+        }
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4}
+    },
+    {
+      "id": 4,
+      "title": "HTTP 响应时间（95分位）",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "http_server_requests_seconds{exporter_type=\"spring-boot\", quantile=\"0.95\"}",
+          "legendFormat": "{{ target_name }} - 95分位"
+        }
+      ],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 12}
+    },
+    {
+      "id": 5,
+      "title": "CPU 使用率",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "process_cpu_usage{exporter_type=\"spring-boot\"}",
+          "legendFormat": "{{ target_name }}"
+        }
+      ],
+      "gridPos": {"h": 8, "w": 6, "x": 12, "y": 12}
+    },
+    {
+      "id": 6,
+      "title": "线程数",
+      "type": "graph",
+      "targets": [
+        {
+          "expr": "jvm_threads_live_threads{exporter_type=\"spring-boot\"}",
+          "legendFormat": "{{ target_name }} - 活动线程"
+        }
+      ],
+      "gridPos": {"h": 8, "w": 6, "x": 18, "y": 12}
+    }
+  ]
+}
